@@ -1,1 +1,479 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ShinuGameBox – Offline Mini Games</title>
+  <meta name="description" content="Play offline mini games anywhere, anytime with ShinuGameBox. Enjoy Block Puzzle, 2048, Sudoku, Memory Match, Tic Tac Toe, and more without an internet connection." />
+  <style>
+    :root {
+      --bg-color: #f8fafc;
+      --card-bg: #ffffff;
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --accent-primary: #2563eb;
+      --accent-secondary: #ec4899;
+      --border-color: #e2e8f0;
+      --badge-bg: #eff6ff;
+      --badge-text: #1d4ed8;
+    }
 
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg-color: #0b1120;
+        --card-bg: #1e293b;
+        --text-primary: #f8fafc;
+        --text-secondary: #cbd5e1;
+        --accent-primary: #60a5fa;
+        --accent-secondary: #f472b6;
+        --border-color: #334155;
+        --badge-bg: #1e3a8a;
+        --badge-text: #93c5fd;
+      }
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, "Open Sans", "Helvetica Neue", sans-serif;
+      background-color: var(--bg-color);
+      color: var(--text-primary);
+      line-height: 1.6;
+    }
+
+    /* Navigation */
+    nav {
+      background-color: var(--card-bg);
+      border-bottom: 1px solid var(--border-color);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .nav-container {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .brand {
+      font-size: 1.25rem;
+      font-weight: 800;
+      text-decoration: none;
+      background: linear-gradient(90deg, var(--accent-primary), var(--accent-secondary));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 20px;
+      align-items: center;
+      font-size: 0.95rem;
+      font-weight: 500;
+    }
+
+    .nav-links a {
+      color: var(--text-secondary);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: var(--accent-primary);
+    }
+
+    /* Container */
+    .container {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Hero Section */
+    .hero {
+      text-align: center;
+      padding: 64px 20px 52px;
+    }
+
+    .app-icon {
+      width: 104px;
+      height: 104px;
+      border-radius: 24px;
+      margin: 0 auto 20px;
+      background: linear-gradient(135deg, #1e1b4b, #312e81);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3rem;
+      box-shadow: 0 12px 24px rgba(37, 99, 235, 0.2);
+      border: 2px solid var(--border-color);
+      overflow: hidden;
+    }
+
+    .app-icon img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .badge {
+      display: inline-block;
+      background-color: var(--badge-bg);
+      color: var(--badge-text);
+      font-size: 0.85rem;
+      font-weight: 600;
+      padding: 5px 14px;
+      border-radius: 999px;
+      margin-bottom: 16px;
+    }
+
+    .hero h1 {
+      font-size: 2.5rem;
+      font-weight: 800;
+      line-height: 1.2;
+      margin-bottom: 14px;
+      letter-spacing: -0.02em;
+    }
+
+    .hero p {
+      font-size: 1.12rem;
+      color: var(--text-secondary);
+      max-width: 640px;
+      margin: 0 auto 28px;
+    }
+
+    .cta-group {
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 13px 24px;
+      border-radius: 12px;
+      font-size: 1rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: transform 0.15s, opacity 0.15s;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      opacity: 0.94;
+    }
+
+    .btn-primary {
+      background: linear-gradient(90deg, #2563eb, #4f46e5);
+      color: #ffffff;
+      box-shadow: 0 4px 14px rgba(37, 99, 235, 0.35);
+    }
+
+    .btn-secondary {
+      background-color: var(--card-bg);
+      color: var(--text-primary);
+      border: 1px solid var(--border-color);
+    }
+
+    /* Section Headings */
+    .section {
+      padding: 44px 0;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 34px;
+    }
+
+    .section-header h2 {
+      font-size: 1.85rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .section-header p {
+      color: var(--text-secondary);
+      max-width: 580px;
+      margin: 0 auto;
+    }
+
+    /* Games Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background-color: var(--card-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      padding: 24px;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.06);
+    }
+
+    .card-icon {
+      font-size: 2rem;
+      margin-bottom: 12px;
+      display: inline-block;
+    }
+
+    .card h3 {
+      font-size: 1.18rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .card p {
+      font-size: 0.95rem;
+      color: var(--text-secondary);
+    }
+
+    /* Highlights / Why ShinuGameBox */
+    .highlights {
+      background-color: var(--card-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 20px;
+      padding: 36px 28px;
+      margin: 20px 0;
+    }
+
+    .highlight-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 22px;
+      margin-top: 20px;
+    }
+
+    .highlight-item strong {
+      display: block;
+      font-size: 1.05rem;
+      margin-bottom: 4px;
+      color: var(--accent-primary);
+    }
+
+    .highlight-item span {
+      font-size: 0.94rem;
+      color: var(--text-secondary);
+    }
+
+    /* Support Box */
+    .support-card {
+      text-align: center;
+      background-color: var(--card-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 20px;
+      padding: 40px 24px;
+    }
+
+    .support-card h2 {
+      font-size: 1.65rem;
+      margin-bottom: 10px;
+    }
+
+    .support-card p {
+      color: var(--text-secondary);
+      max-width: 540px;
+      margin: 0 auto 20px;
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border-color);
+      margin-top: 48px;
+      padding: 32px 20px;
+      text-align: center;
+      color: var(--text-secondary);
+      font-size: 0.92rem;
+    }
+
+    .footer-links {
+      display: flex;
+      justify-content: center;
+      gap: 24px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+
+    .footer-links a {
+      color: var(--accent-primary);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .footer-links a:hover {
+      text-decoration: underline;
+    }
+
+    @media (max-width: 640px) {
+      .hero h1 {
+        font-size: 1.95rem;
+      }
+      .nav-container {
+        justify-content: center;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Navigation -->
+  <nav>
+    <div class="nav-container">
+      <a href="#" class="brand">🎮 ShinuGameBox</a>
+      <div class="nav-links">
+        <a href="#games">Games</a>
+        <a href="#features">Features</a>
+        <a href="#support">Support</a>
+        <a href="privacy-policy.html">Privacy Policy</a>
+        <a href="terms-and-conditions.html">Terms</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <header class="hero container">
+    <!-- Replace the emoji below with <img src="logo.png" alt="ShinuGameBox Logo"> once you upload your 1024x1024 logo file -->
+    <div class="app-icon">🎮</div>
+    <span class="badge">100% Offline • No Account Required</span>
+    <h1>ShinuGameBox – Offline Mini Games</h1>
+    <p>
+      Multiple classic puzzle, brain, board, and arcade mini-games packed into one lightweight app. Play anywhere, anytime — no Wi-Fi or mobile data needed.
+    </p>
+    <div class="cta-group">
+      <a href="[Insert Google Play Store URL]" class="btn btn-primary" target="_blank" rel="noopener noreferrer">
+        ▶ Get it on Google Play
+      </a>
+      <a href="[Insert Apple App Store URL]" class="btn btn-secondary" target="_blank" rel="noopener noreferrer">
+         Download on App Store
+      </a>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Mini Games Showcase -->
+    <section id="games" class="section">
+      <div class="section-header">
+        <h2>Mini-Games Inside the Box</h2>
+        <p>Quick sessions or deep brain workouts — pick your favorite game and jump straight in.</p>
+      </div>
+
+      <div class="grid">
+        <div class="card">
+          <span class="card-icon">🧱</span>
+          <h3>Block Puzzle</h3>
+          <p>Fit colorful blocks onto the grid, clear full rows and columns, and beat your personal high score.</p>
+        </div>
+
+        <div class="card">
+          <span class="card-icon">🔢</span>
+          <h3>2048</h3>
+          <p>Slide and merge matching numbered tiles strategically to reach the 2048 tile and beyond.</p>
+        </div>
+
+        <div class="card">
+          <span class="card-icon">🧩</span>
+          <h3>Sudoku</h3>
+          <p>Train your logic with classic number grids across multiple difficulty levels from beginner to expert.</p>
+        </div>
+
+        <div class="card">
+          <span class="card-icon">🃏</span>
+          <h3>Memory Match</h3>
+          <p>Flip cards, sharpen your recall speed, and match pairs in the fewest moves possible.</p>
+        </div>
+
+        <div class="card">
+          <span class="card-icon">❌</span>
+          <h3>Tic Tac Toe</h3>
+          <p>Enjoy fast matches against a smart AI opponent or challenge a friend on the same device.</p>
+        </div>
+
+        <div class="card">
+          <span class="card-icon">🕹️</span>
+          <h3>Arcade & Casual Games</h3>
+          <p>More bite-sized brain teasers and casual mini-games designed for instant, lag-free fun.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Key Features -->
+    <section id="features" class="section">
+      <div class="highlights">
+        <div class="section-header" style="margin-bottom: 12px;">
+          <h2>Why Play ShinuGameBox?</h2>
+          <p>Built for smooth performance, privacy, and pure entertainment.</p>
+        </div>
+
+        <div class="highlight-list">
+          <div class="highlight-item">
+            <strong>✈️ True Offline Gameplay</strong>
+            <span>Play on flights, commutes, or low-signal areas without needing an active internet connection.</span>
+          </div>
+          <div class="highlight-item">
+            <strong>🔒 No Login or Sign-Up</strong>
+            <span>Open the app and start playing immediately—no account creation or personal details required.</span>
+          </div>
+          <div class="highlight-item">
+            <strong>🏆 Local Scores & Progress</strong>
+            <span>Your high scores, completed levels, achievements, and settings save directly on your device.</span>
+          </div>
+          <div class="highlight-item">
+            <strong>⚡ Fast & Lightweight</strong>
+            <span>Clean interface with smooth animations, adjustable difficulty levels, and sound/vibration controls.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Support Section -->
+    <section id="support" class="section">
+      <div class="support-card">
+        <h2>Need Help or Have Feedback?</h2>
+        <p>
+          If you love ShinuGameBox, please rate us on the store! For bug reports, game suggestions, or support inquiries, reach out to us anytime.
+        </p>
+        <a href="mailto:[Your Support Email]" class="btn btn-secondary">✉️ Contact Support</a>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-links">
+      <a href="index.html">Home</a>
+      <a href="privacy-policy.html">Privacy Policy</a>
+      <a href="terms-and-conditions.html">Terms & Conditions</a>
+      <a href="mailto:[Your Support Email]">Support</a>
+    </div>
+    <p><strong>ShinuGameBox – Play Anywhere. Anytime. Enjoy Gaming!</strong></p>
+    <p style="margin-top: 6px;">© 2026 Shinpar. All rights reserved.</p>
+  </footer>
+
+</body>
+</html>
